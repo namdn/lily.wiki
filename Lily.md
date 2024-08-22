@@ -10,7 +10,7 @@ def fibonacci(n):
     return a + b
 
 
-## for query http://socbayimedia.com/user?id=1
+## for query http://domain.com/user?id=1
 @lily.http.get("/user")
 def get_users(request, response):
     id = request["query"]["id"]
