@@ -8,6 +8,15 @@ def fibonacci(n):
     a = yield fibonacci(n-1)
     b = yield fibonacci(n-2)
     return a + b
+
+
+## for query http://socbayimedia.com/user?id=1
+@lily.http.get("/user")
+def get_users(request, response):
+    id = request["query"]["id"]
+    user = yield asyncmysql.query(f"SELECT * FROM users WHERE id={id}")
+    response.send(user)
+
 ````
 với await/async của nodejs
 
@@ -18,6 +27,12 @@ async function fibonacci(n) {
     b = await fibonacci(n - 2);
     return a + b;
 }
+
+app.get('/', async (req, res) => {
+    const id = req.query.id
+    const user = await asyncmysql.query(f"SELECT * FROM users WHERE id={id}")
+    res.send(user)
+})
 ````
 
 Và chỉ khoảng hơn 100 dòng code cho tất cả những điều này
