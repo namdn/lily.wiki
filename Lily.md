@@ -12,10 +12,10 @@ def fibonacci(n):
 với await/async của nodejs
 
 ````
-async function fibonnaci(n) {
+async function fibonacci(n) {
     if (n <= 2) return 1;
-    a = await fibonnaci(n - 1);
-    b = await fibonnaci(n - 2);
+    a = await fibonacci(n - 1);
+    b = await fibonacci(n - 2);
     return a + b;
 }
 ````
