@@ -14,7 +14,7 @@ def fibonacci(n):
 @lily.http.get("/user")
 def get_users(request, response):
     id = request["query"]["id"]
-    user = yield asyncmysql.query(`SELECT * FROM users WHERE id=${id}`)
+    user = yield asyncmysql.query(f"SELECT * FROM users WHERE id={id}")
     response.send(user)
 
 ````
@@ -30,7 +30,7 @@ async function fibonacci(n) {
 
 app.get('/', async (req, res) => {
     const id = req.query.id
-    const user = await asyncmysql.query(f"SELECT * FROM users WHERE id={id}")
+    const user = await asyncmysql.query(`SELECT * FROM users WHERE id={id}`)
     res.send(user)
 })
 ````
